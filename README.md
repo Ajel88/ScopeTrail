@@ -23,3 +23,7 @@ The preview skips files over 256 KiB and lists up to 60 shortcuts. Repetition ch
 ## Local use
 
 Keep `index.html`, `app.js` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.
+
+## Privacy and deployment
+
+Only the selected folder listing and matching instruction files are used locally. Copied comparisons include their text. The public app does not need a service API key. Never embed private tokens in the HTML or JavaScript. Use fictional examples for public issues. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) logs visitor IP addresses.

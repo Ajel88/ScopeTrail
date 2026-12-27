@@ -2,10 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; media-src blob:;base-uri 'none';form-action 'none'"
+      content="default-src 'none'; connect-src 'none'; object-src 'none'; style-src 'unsafe-inline'; script-src 'self'; media-src blob:;base-uri 'none';form-action 'none'"
     />
     <title>ScopeTrail · Compare AGENTS.md instructions across a repository</title>
     <meta name="description" content="Compare AGENTS.md instructions across a repository" />
@@ -468,12 +469,31 @@
           transform: none;
         }
       }
+
+      .privacy {
+        font-size: 14px;
+        max-width: 100%;
+        flex-basis: 100%;
+        text-align: left;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        color: inherit;
+      }
+      .privacy summary {
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .privacy a {
+        text-decoration: underline;
+      }
     </style>
   </head>
   <body>
     <nav>
       <b class="row"
-        ><svg width="44" height="39" viewBox="0 0 44 39">
+        ><svg aria-hidden="true" width="44" height="39" viewBox="0 0 44 39">
           <path fill="#184936" d="M0 33L15 5 22 17 30 1 44 33Z" />
           <path d="M6 36C30 25 5 25 29 16" stroke="#f6f5ed" stroke-width="3" fill="none" /></svg
         >ScopeTrail</b
@@ -595,6 +615,17 @@
     <footer>
       <span>Local processing · No uploads</span
       ><a href="https://github.com/Ajel88/ScopeTrail/issues">Report an issue ↗</a>
+      <details class="privacy">
+        <summary>Privacy and data use</summary>
+        Only the selected folder listing and matching instruction files are used locally. Copied
+        comparisons include their text. This app uses no analytics or tracking cookies. Reloading
+        resets the workspace. Clipboard contents and saved downloads may remain. GitHub Pages logs
+        visitor IP addresses for security.
+        <a
+          href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+          >Hosting details</a
+        >. For a private report, avoid posting client data or credentials in public issues.
+      </details>
     </footer>
     <script src="core.js"></script>
     <script src="app.js"></script>

@@ -6,6 +6,8 @@ See which repository instructions sit above a file before editing it.
 
 Compare two files in the same repository using the two path fields. Shared files show a hollow marker. Copy comparison includes the instruction text, so check it before pasting elsewhere.
 
+Swap paths exchanges A and B. Use it to keep one reference file in B while you choose different files from the sidebar for A.
+
 ## Example
 
 Select the example path `web/cart/view.ts`. The preview starts at the root, takes `web/AGENTS.override.md` in place of its sibling `AGENTS.md`, then adds the cart instructions. Change the target to `server/main.ts` to compare the same server path twice.

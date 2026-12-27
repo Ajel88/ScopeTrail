@@ -79,6 +79,7 @@ el('find').onkeydown = (e) => {
   }
 }
 async function render() {
+  el('swap').disabled = !el('target').value || !el('other').value
   const token = ++revision
   const paths = [el('target').value, el('other').value]
   for (const [index, id] of ['suggestions', 'alternatives'].entries()) {
@@ -176,6 +177,15 @@ el('copy').onclick = async () => {
     el('copy').textContent = 'Clipboard unavailable'
   }
   setTimeout(() => (el('copy').textContent = 'Copy comparison'), 1800)
+}
+
+el('swap').onclick = () => {
+  const a = el('target'),
+    b = el('other')
+  const old = a.value
+  a.value = b.value
+  b.value = old
+  return render()
 }
 el('other').oninput = render
 el('target').oninput = render

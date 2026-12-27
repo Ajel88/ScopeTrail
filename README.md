@@ -1,0 +1,21 @@
+﻿# ScopeTrail
+
+[Open ScopeTrail](https://ajel88.github.io/ScopeTrail/)
+
+See which repository instructions sit above a file before editing it.
+
+## Example
+
+Select the example path `web/cart/view.ts`. The preview starts at the root, takes `web/AGENTS.override.md` in place of its sibling `AGENTS.md`, then adds the cart instructions. Change the target to `server/main.ts` to see the web rules disappear.
+
+Choose your own folder to inspect local instructions. The browser provides a list of paths. ScopeTrail reads only matching instruction files and renders their text without executing it. Paths are case-sensitive. Use forward slashes.
+
+## Preview rules
+
+This is a directory model. It assumes every override takes precedence in its own folder, even if empty. It does not simulate a particular agent session. Global instructions, custom filenames, ignored paths and context limits can change what an agent actually sees.
+
+The preview skips files over 256 KiB and lists up to 60 shortcuts. Repetition checks compare trimmed lines of at least 14 characters, ignoring simple bullet prefixes and spacing. They cannot tell whether two instructions mean the same thing.
+
+## Local use
+
+Keep `index.html` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.

@@ -1,0 +1,339 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>ScopeTrail · Which instructions reach this file?</title>
+    <style>
+      :root {
+        --accent: #6242b0;
+        --ink: #182328;
+        --edge: #d9dfdd;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: auto;
+        padding: 0 5% 50px;
+        max-width: 1210px;
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        background: #f6f7f4;
+        color: var(--ink);
+      }
+      nav,
+      header,
+      .line,
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      nav {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--edge);
+      }
+      nav b {
+        font-size: 22px;
+        letter-spacing: -1px;
+      }
+      i {
+        display: inline-grid;
+        place-items: center;
+        background: var(--accent);
+        color: white;
+        font: bold 19px monospace;
+        letter-spacing: -2px;
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        margin-right: 10px;
+      }
+      a {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 56px);
+        letter-spacing: -0.055em;
+        line-height: 1.06;
+        margin: 44px 0 14px;
+      }
+      p {
+        color: #505d63;
+        margin: 0 0 28px;
+        max-width: 750px;
+      }
+      h2 {
+        font-size: 19px;
+        letter-spacing: -0.5px;
+        margin: 0;
+      }
+      small,
+      footer {
+        color: #526166;
+        font-size: 14px;
+      }
+      footer {
+        margin-top: 24px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+      section {
+        background: white;
+        border: 1px solid var(--edge);
+        border-radius: 18px;
+        padding: 24px;
+        min-width: 0;
+        box-shadow: 0 5px 18px #20352c05;
+      }
+      textarea,
+      input,
+      select {
+        border: 1px solid #c8d2d1;
+        background: #f9faf8;
+        color: inherit;
+        border-radius: 9px;
+        font:
+          14px/1.6 Consolas,
+          monospace;
+        width: 100%;
+        padding: 11px;
+        margin: 8px 0 16px;
+      }
+      textarea {
+        resize: vertical;
+        height: 245px;
+        white-space: pre;
+        overflow: auto;
+      }
+      button,
+      .button {
+        background: var(--accent);
+        color: white;
+        cursor: pointer;
+        border: 0;
+        border-radius: 9px;
+        padding: 11px 16px;
+        font: 600 14px system-ui;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .lite {
+        background: #edf1ef;
+        color: var(--accent);
+      }
+      button:hover,
+      .button:hover {
+        filter: brightness(0.93);
+      }
+      article {
+        border-top: 1px solid var(--edge);
+        padding: 14px 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font:
+          14px/1.55 Consolas,
+          monospace;
+      }
+      article b {
+        display: block;
+        color: var(--accent);
+        font: 600 15px system-ui;
+        margin-bottom: 6px;
+      }
+      #result {
+        max-height: 440px;
+        overflow: auto;
+        margin-top: 16px;
+      }
+      #summary {
+        color: var(--accent);
+        font-size: 21px;
+        font-weight: 650;
+        letter-spacing: -0.6px;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      :focus-visible {
+        outline: 3px solid #eda631;
+        outline-offset: 2px;
+      }
+      @media (max-width: 740px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 18px;
+        }
+        h1 {
+          margin-top: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <b><i>S↳</i>ScopeTrail</b><a href="https://github.com/Ajel88/ScopeTrail">View on GitHub ↗</a>
+    </nav>
+    <h1>Which instructions reach this file?</h1>
+    <p>
+      Follow AGENTS.md files from the project root to a specific file. Compare nested instructions,
+      spot repeated lines and see which local overrides take priority.
+    </p>
+    <main class="grid">
+      <section>
+        <div class="line">
+          <h2 id="root">Sample repository</h2>
+          <button id="demo" class="lite">Reset sample</button>
+        </div>
+        <p></p>
+        <button id="choose">Choose project folder</button
+        ><input id="files" type="file" webkitdirectory multiple hidden />
+        <p></p>
+        <label
+          >Target file<input
+            id="target"
+            list="suggestions"
+            autocomplete="off"
+            spellcheck="false" /></label
+        ><datalist id="suggestions"></datalist>
+        <div id="tree"></div>
+        <small
+          >Only matching instruction files are read, up to 256 KiB each. This preview assumes
+          nonempty overrides. It omits global settings, custom filenames and tool-specific size
+          budgets.</small
+        >
+      </section>
+      <section>
+        <div id="summary" role="status"></div>
+        <div id="result"></div>
+      </section>
+    </main>
+    <footer>
+      <span>Runs in this tab. Your files stay on your device.</span
+      ><a href="https://github.com/Ajel88/ScopeTrail/issues">Report a problem</a>
+    </footer>
+    <script src="core.js"></script>
+    <script>
+      const el = (id) => document.getElementById(id)
+      function card(label, detail) {
+        const row = document.createElement('article'),
+          head = document.createElement('b')
+        head.textContent = label
+        row.append(head, detail)
+        el('result').append(row)
+      }
+
+      let repo = new Map(),
+        revision = 0
+      function start(files, root, target) {
+        repo = files
+        el('root').textContent = root
+        el('target').value = target
+        el('tree').replaceChildren()
+        for (const path of files.keys()) {
+          if (!/(^|\/)AGENTS(\.override)?\.md$/.test(path)) continue
+          const button = document.createElement('button')
+          button.className = 'lite'
+          button.style.cssText = 'max-width:100%;overflow-wrap:anywhere;margin:0 5px 9px 0'
+          button.textContent = path
+          button.onclick = () => {
+            el('target').value = path
+            render()
+          }
+          el('tree').append(button)
+          if (el('tree').childElementCount === 60) break
+        }
+        render()
+      }
+      async function render() {
+        const id = ++revision
+        const target = el('target').value
+        const suggestions = el('suggestions')
+        suggestions.replaceChildren()
+        for (const key of repo.keys()) {
+          if (
+            key.includes(target) ||
+            !target ||
+            key.startsWith(target.slice(0, target.lastIndexOf('/') + 1))
+          )
+            suggestions.append(new Option(key, key))
+          if (suggestions.children.length >= 60) break
+        }
+        const chain = trace(repo.keys(), target)
+        el('result').replaceChildren()
+        el('summary').textContent = 'Reading instructions…'
+        const docs = []
+        for (const item of chain) {
+          const file = repo.get(item.path)
+          let text = ''
+          try {
+            text = file.size > 262144 ? '[Too large to preview]' : await file.text()
+          } catch {
+            text = '[Unable to read this file]'
+          }
+          if (id !== revision) return
+          docs.push({ ...item, text })
+        }
+        el('summary').textContent =
+          docs.length +
+          (docs.length === 1 ? ' matching file' : ' matching files') +
+          (repo.has(target) ? '' : ' · hypothetical path')
+        if (!docs.length)
+          card('No match', 'Enter a project-relative file path with forward slashes.')
+        for (const [i, doc] of docs.entries()) {
+          card(
+            i + 1 + '. ' + doc.path,
+            (doc.shadow ? 'Replaces ' + doc.shadow + ' in this folder.\n\n' : '') + doc.text,
+          )
+        }
+        for (const hit of repeated(docs).slice(0, 20))
+          card('Repeated in ' + hit.first + ' and ' + hit.path, hit.line)
+      }
+      el('target').oninput = render
+      el('choose').onclick = () => el('files').click()
+      el('files').onchange = (e) => {
+        const files = Array.from(e.target.files)
+        if (!files.length) return
+        const dir = files[0].webkitRelativePath.split('/')[0]
+        const map = new Map(files.map((f) => [f.webkitRelativePath.slice(dir.length + 1), f]))
+        start(map, dir, map.keys().next().value)
+        e.target.value = ''
+      }
+      el('demo').onclick = () =>
+        start(
+          new Map(
+            Object.entries({
+              'AGENTS.md': 'Run npm test before committing.\nKeep the public API stable.',
+              'web/AGENTS.md': 'Use the old UI kit.',
+              'web/AGENTS.override.md':
+                'Use native HTML controls.\nRun npm test before committing.',
+              'web/cart/AGENTS.md': 'Test checkout with an empty cart.',
+              'web/cart/view.ts': '',
+              'server/main.ts': '',
+            }).map(([p, t]) => [p, new Blob([t])]),
+          ),
+          'Sample repository',
+          'web/cart/view.ts',
+        )
+      el('demo').click()
+    </script>
+  </body>
+</html>

@@ -5,335 +5,450 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; media-src blob:;base-uri 'none';form-action 'none'"
     />
-    <title>ScopeTrail · Which instructions reach this file?</title>
+    <title>ScopeTrail · Compare AGENTS.md instructions across a repository</title>
+    <meta name="description" content="Compare AGENTS.md instructions across a repository" />
     <style>
-      :root {
-        --accent: #6242b0;
-        --ink: #182328;
-        --edge: #d9dfdd;
-      }
       * {
         box-sizing: border-box;
       }
       body {
-        margin: auto;
-        padding: 0 5% 50px;
-        max-width: 1210px;
+        margin: 0;
         font:
-          16px/1.55 system-ui,
+          15px/1.5 'Segoe UI',
+          system-ui,
           sans-serif;
-        background: #f6f7f4;
-        color: var(--ink);
       }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+        min-width: 0;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        background: none;
+        border: 0;
+        padding: 0;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.48;
+        cursor: default;
+      }
+      button:hover:not(:disabled),
+      a:hover {
+        filter: brightness(0.88);
+        text-decoration: underline;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      .row,
       nav,
-      header,
-      .line,
       footer {
         display: flex;
         align-items: center;
-        justify-content: space-between;
         gap: 14px;
         flex-wrap: wrap;
       }
-      nav {
-        padding: 22px 0;
-        border-bottom: 1px solid var(--edge);
-      }
-      nav b {
-        font-size: 22px;
-        letter-spacing: -1px;
-      }
-      i {
-        display: inline-grid;
-        place-items: center;
-        background: var(--accent);
-        color: white;
-        font: bold 19px monospace;
-        letter-spacing: -2px;
-        width: 38px;
-        height: 38px;
-        border-radius: 11px;
-        margin-right: 10px;
-      }
-      a {
-        color: var(--accent);
-        font-weight: 600;
-      }
-      h1 {
-        font-size: clamp(34px, 5vw, 56px);
-        letter-spacing: -0.055em;
-        line-height: 1.06;
-        margin: 44px 0 14px;
-      }
-      p {
-        color: #505d63;
-        margin: 0 0 28px;
-        max-width: 750px;
-      }
-      h2 {
-        font-size: 19px;
-        letter-spacing: -0.5px;
-        margin: 0;
-      }
-      small,
-      footer {
-        color: #526166;
-        font-size: 14px;
+      nav,
+      footer,
+      .between {
+        justify-content: space-between;
       }
       footer {
-        margin-top: 24px;
+        font-size: 13px;
+        margin: 26px auto;
+        padding: 18px 0;
       }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+      small {
+        font-size: 13px;
       }
-      section {
-        background: white;
-        border: 1px solid var(--edge);
-        border-radius: 18px;
-        padding: 24px;
-        min-width: 0;
-        box-shadow: 0 5px 18px #20352c05;
+      :focus-visible {
+        outline: 3px solid #e79625;
+        outline-offset: 3px;
       }
-      textarea,
-      input,
-      select {
-        border: 1px solid #c8d2d1;
-        background: #f9faf8;
-        color: inherit;
-        border-radius: 9px;
-        font:
-          14px/1.6 Consolas,
-          monospace;
-        width: 100%;
-        padding: 11px;
-        margin: 8px 0 16px;
-      }
-      textarea {
-        resize: vertical;
-        height: 245px;
-        white-space: pre;
-        overflow: auto;
-      }
-      button,
-      .button {
-        background: var(--accent);
-        color: white;
-        cursor: pointer;
-        border: 0;
-        border-radius: 9px;
-        padding: 11px 16px;
-        font: 600 14px system-ui;
-      }
-      button:disabled {
-        opacity: 0.5;
-        cursor: default;
-      }
-      .lite {
-        background: #edf1ef;
-        color: var(--accent);
-      }
-      button:hover,
-      .button:hover {
-        filter: brightness(0.93);
+      [hidden] {
+        display: none !important;
       }
       article {
-        border-top: 1px solid var(--edge);
-        padding: 14px 0;
-        white-space: pre-wrap;
         overflow-wrap: anywhere;
+      }
+      body {
+        --forest: #184936;
+        --sage: #d8e7d4;
+        --rule: #cdd6c7;
+        background: #f6f5ed;
+        color: #163f31;
+      }
+      nav,
+      main,
+      footer {
+        width: min(1210px, 93%);
+        margin: auto;
+      }
+      nav {
+        padding: 22px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      nav b {
+        font: bold 27px Georgia;
+        letter-spacing: -1.3px;
+      }
+      nav a {
+        font-size: 14px;
+      }
+      button {
+        padding: 9px 15px;
+        border-radius: 24px;
+        border: 1px solid #bbcbbc;
+        font-size: 14px;
+      }
+      #choose {
+        background: var(--forest);
+        color: white;
+      }
+      header {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 36px 0;
+      }
+      header svg {
+        position: absolute;
+        right: 0;
+        top: 0;
+        z-index: -1;
+        height: 100%;
+        width: 42%;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: 400;
+        line-height: 1.1;
+        letter-spacing: -0.045em;
+      }
+      h1 {
+        font-size: clamp(40px, 5vw, 65px);
+      }
+      em {
+        color: #568254;
+      }
+      header p {
+        max-width: 56%;
+        margin-top: 13px;
+        color: #526256;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 265px minmax(0, 1fr);
+        border-radius: 20px;
+        border: 1px solid var(--rule);
+        background: #fffef9;
+        overflow: hidden;
+        min-height: 510px;
+      }
+      aside {
+        background: #e9eee2;
+        padding: 24px 17px;
+      }
+      aside h2 {
+        font-size: 23px;
+        margin: 10px 0 20px;
+        overflow-wrap: anywhere;
+      }
+      .caps {
         font:
-          14px/1.55 Consolas,
+          600 11px/1.6 Consolas,
           monospace;
+        letter-spacing: 1.6px;
+        text-transform: uppercase;
+        color: #56735d;
+      }
+      #tree {
+        max-height: 395px;
+        overflow: auto;
+        margin: 12px 0 20px;
+      }
+      #tree button {
+        font:
+          13px/1.6 Consolas,
+          monospace;
+        border: none;
+        width: 100%;
+        border-radius: 6px;
+        text-align: left;
+        padding: 8px;
+        overflow-wrap: anywhere;
+      }
+      #tree button:hover,
+      #tree button.active {
+        background: #cedfc9;
+      }
+      #tree button.active {
+        font-weight: bold;
+      }
+      #tree b {
+        display: block;
+        margin-top: 10px;
+        font-size: 13px;
+      }
+      section {
+        padding: 26px;
+        min-width: 0;
+      }
+      .fields,
+      .compare {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      input {
+        margin: 6px 0 0;
+        background: transparent;
+        padding: 12px;
+        width: 100%;
+        font:
+          14px Consolas,
+          monospace;
+        border: 1px solid #a6bcaa;
+        border-radius: 8px;
+      }
+      #summary {
+        margin: 20px 0;
+        border-block: 1px solid var(--rule);
+        padding: 13px 0;
+        font-size: 14px;
+      }
+      article {
+        position: relative;
+        margin: 0 0 0 11px;
+        padding: 0 0 24px 21px;
+        border-left: 1px dashed #98af97;
+        white-space: pre-wrap;
+        font-size: 14px;
+        color: #45544b;
+      }
+      article:last-child {
+        border-color: transparent;
+      }
+      article:before {
+        position: absolute;
+        left: -7px;
+        top: 5px;
+        width: 12px;
+        height: 12px;
+        border-radius: 100%;
+        box-shadow: 0 0 0 3px #fffef9;
+        background: #49805a;
+        content: '';
+      }
+      article.shared:before {
+        background: #fffef9;
+        outline: 2px solid #49805a;
       }
       article b {
         display: block;
-        color: var(--accent);
-        font: 600 15px system-ui;
+        font:
+          600 14px/1.5 Consolas,
+          monospace;
+        margin-bottom: 7px;
+        color: #173e30;
+      }
+      article small {
+        display: block;
+        color: #94611b;
         margin-bottom: 6px;
       }
-      #result {
-        max-height: 440px;
-        overflow: auto;
-        margin-top: 16px;
-      }
-      #summary {
-        color: var(--accent);
-        font-size: 21px;
-        font-weight: 650;
-        letter-spacing: -0.6px;
-      }
-      label {
-        display: block;
+      #duplicates {
+        background: #fff1d9;
+        border-radius: 10px;
+        padding: 14px;
+        white-space: pre-line;
         font-size: 14px;
-        font-weight: 600;
+        overflow-wrap: anywhere;
       }
-      :focus-visible {
-        outline: 3px solid #eda631;
-        outline-offset: 2px;
+      details,
+      footer {
+        margin-top: 22px;
+        font-size: 13px;
+        color: #54695b;
       }
-      @media (max-width: 740px) {
-        .grid {
-          grid-template-columns: 1fr;
+      summary {
+        cursor: pointer;
+      }
+      details p {
+        margin-top: 8px;
+      }
+      @media (max-width: 840px) {
+        .workspace {
+          grid-template-columns: 100%;
+        }
+        aside {
+          padding: 15px;
+        }
+        #tree {
+          max-height: 125px;
+          margin: 0;
+        }
+        aside h2 {
+          margin: 4px 0;
+        }
+        header p {
+          max-width: 85%;
+        }
+        header svg {
+          opacity: 0.27;
+        }
+        .compare,
+        .fields {
+          gap: 12px;
         }
         section {
-          padding: 18px;
+          padding: 15px;
         }
-        h1 {
-          margin-top: 30px;
+      }
+      @media (max-width: 560px) {
+        .fields,
+        .compare {
+          grid-template-columns: 100%;
+        }
+        nav a {
+          display: none;
+        }
+        header p {
+          max-width: 100%;
+        }
+        .compare > div:before {
+          content: attr(data-name);
+          display: block;
+          font-weight: bold;
+          margin-bottom: 10px;
         }
       }
     </style>
   </head>
   <body>
     <nav>
-      <b><i>S↳</i>ScopeTrail</b><a href="https://github.com/Ajel88/ScopeTrail">View on GitHub ↗</a>
-    </nav>
-    <h1>Which instructions reach this file?</h1>
-    <p>
-      Follow AGENTS.md files from the project root to a specific file. Compare nested instructions,
-      spot repeated lines and see which local overrides take priority.
-    </p>
-    <main class="grid">
-      <section>
-        <div class="line">
-          <h2 id="root">Sample repository</h2>
-          <button id="demo" class="lite">Reset sample</button>
-        </div>
-        <p></p>
-        <button id="choose">Choose project folder</button
+      <b class="row"
+        ><svg width="44" height="39" viewBox="0 0 44 39">
+          <path fill="#184936" d="M0 33L15 5 22 17 30 1 44 33Z" />
+          <path d="M6 36C30 25 5 25 29 16" stroke="#f6f5ed" stroke-width="3" fill="none" /></svg
+        >ScopeTrail</b
+      >
+      <div class="row">
+        <a href="https://github.com/Ajel88/ScopeTrail">GitHub ↗</a
+        ><button id="demo">Example</button><button id="choose">Open repository</button
         ><input id="files" type="file" webkitdirectory multiple hidden />
-        <p></p>
-        <label
-          >Target file<input
-            id="target"
-            list="suggestions"
-            autocomplete="off"
-            spellcheck="false" /></label
-        ><datalist id="suggestions"></datalist>
-        <div id="tree"></div>
-        <small
-          >Only matching instruction files are read, up to 256 KiB each. This preview assumes
-          nonempty overrides. It omits global settings, custom filenames and tool-specific size
-          budgets.</small
-        >
-      </section>
-      <section>
-        <div id="summary" role="status"></div>
-        <div id="result"></div>
-      </section>
+      </div>
+    </nav>
+    <main>
+      <header>
+        <h1>Follow the <em>instructions.</em></h1>
+        <p>
+          Compare two paths to see which AGENTS.md files they share, where their rules diverge and
+          what gets overridden.
+        </p>
+        <svg viewBox="0 0 490 215" aria-hidden="true">
+          <g fill="none" stroke="#acbea3">
+            <path d="M-20 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-12 220 110)" />
+            <path d="M-3 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-11 220 110)" />
+            <path d="M14 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-10 220 110)" />
+            <path d="M31 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-9 220 110)" />
+            <path d="M48 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-8 220 110)" />
+            <path d="M65 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-7 220 110)" />
+            <path d="M82 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-6 220 110)" />
+            <path d="M99 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-5 220 110)" />
+            <path d="M116 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-4 220 110)" />
+            <path d="M133 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-3 220 110)" />
+            <path d="M150 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-2 220 110)" />
+            <path d="M167 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(-1 220 110)" />
+            <path d="M184 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(0 220 110)" />
+            <path d="M201 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(1 220 110)" />
+            <path d="M218 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(2 220 110)" />
+            <path d="M235 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(3 220 110)" />
+            <path d="M252 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(4 220 110)" />
+            <path d="M269 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(5 220 110)" />
+            <path d="M286 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(6 220 110)" />
+            <path d="M303 220q-20 -70 75 -86t85 -95t65 -53" transform="rotate(7 220 110)" />
+          </g>
+          <path
+            d="M96 166Q189 145 229 97T398 38M229 97Q224 158 349 171"
+            stroke="#22543b"
+            stroke-width="4"
+            fill="none"
+            stroke-dasharray="6 5"
+          />
+          <circle cx="96" cy="166" r="9" fill="#184936" stroke="#fffef9" stroke-width="3" />
+          <circle cx="229" cy="97" r="9" fill="#184936" stroke="#fffef9" stroke-width="3" />
+          <circle cx="398" cy="38" r="9" fill="#db7a36" stroke="#fffef9" stroke-width="3" />
+          <circle cx="349" cy="171" r="9" fill="#db7a36" stroke="#fffef9" stroke-width="3" />
+        </svg>
+      </header>
+      <div class="workspace">
+        <aside>
+          <span class="caps">Repository</span>
+          <h2 id="root"></h2>
+          <div id="tree"></div>
+          <small>Pick a file to change path A.</small>
+        </aside>
+        <section>
+          <div class="fields">
+            <label
+              ><span class="caps">Path A</span
+              ><input id="target" list="suggestions" spellcheck="false" /></label
+            ><label
+              ><span class="caps">Compare with B</span
+              ><input
+                id="other"
+                list="alternatives"
+                placeholder="Optional file path"
+                spellcheck="false"
+            /></label>
+          </div>
+          <datalist id="suggestions"></datalist><datalist id="alternatives"></datalist>
+          <div class="row between" id="summary">
+            <span id="status" role="status"></span><button id="copy">Copy comparison</button>
+          </div>
+          <div id="result"></div>
+          <div id="duplicates" hidden></div>
+          <details>
+            <summary>How this preview works</summary>
+            <p>
+              Paths are relative to the selected folder. An override replaces the standard file in
+              the same folder, even if empty. Global settings, custom filenames and agent-specific
+              limits are outside this model. Only instruction files up to 256 KiB are read. The
+              sidebar lists up to 60 entries.
+            </p>
+          </details>
+        </section>
+      </div>
     </main>
     <footer>
-      <span>Runs in this tab. Your files stay on your device.</span
-      ><a href="https://github.com/Ajel88/ScopeTrail/issues">Report a problem</a>
+      <span>Local processing · No uploads</span
+      ><a href="https://github.com/Ajel88/ScopeTrail/issues">Report an issue ↗</a>
     </footer>
     <script src="core.js"></script>
-    <script>
-      const el = (id) => document.getElementById(id)
-      function card(label, detail) {
-        const row = document.createElement('article'),
-          head = document.createElement('b')
-        head.textContent = label
-        row.append(head, detail)
-        el('result').append(row)
-      }
-
-      let repo = new Map(),
-        revision = 0
-      function start(files, root, target) {
-        repo = files
-        el('root').textContent = root
-        el('target').value = target
-        el('tree').replaceChildren()
-        for (const path of files.keys()) {
-          if (!/(^|\/)AGENTS(\.override)?\.md$/.test(path)) continue
-          const button = document.createElement('button')
-          button.className = 'lite'
-          button.style.cssText = 'max-width:100%;overflow-wrap:anywhere;margin:0 5px 9px 0'
-          button.textContent = path
-          button.onclick = () => {
-            el('target').value = path
-            render()
-          }
-          el('tree').append(button)
-          if (el('tree').childElementCount === 60) break
-        }
-        render()
-      }
-      async function render() {
-        const id = ++revision
-        const target = el('target').value
-        const suggestions = el('suggestions')
-        suggestions.replaceChildren()
-        for (const key of repo.keys()) {
-          if (
-            key.includes(target) ||
-            !target ||
-            key.startsWith(target.slice(0, target.lastIndexOf('/') + 1))
-          )
-            suggestions.append(new Option(key, key))
-          if (suggestions.children.length >= 60) break
-        }
-        const chain = trace(repo.keys(), target)
-        el('result').replaceChildren()
-        el('summary').textContent = 'Reading instructions…'
-        const docs = []
-        for (const item of chain) {
-          const file = repo.get(item.path)
-          let text = ''
-          try {
-            text = file.size > 262144 ? '[Too large to preview]' : await file.text()
-          } catch {
-            text = '[Unable to read this file]'
-          }
-          if (id !== revision) return
-          docs.push({ ...item, text })
-        }
-        el('summary').textContent =
-          docs.length +
-          (docs.length === 1 ? ' matching file' : ' matching files') +
-          (repo.has(target) ? '' : ' · hypothetical path')
-        if (!docs.length)
-          card('No match', 'Enter a project-relative file path with forward slashes.')
-        for (const [i, doc] of docs.entries()) {
-          card(
-            i + 1 + '. ' + doc.path,
-            (doc.shadow ? 'Replaces ' + doc.shadow + ' in this folder.\n\n' : '') + doc.text,
-          )
-        }
-        for (const hit of repeated(docs).slice(0, 20))
-          card('Repeated in ' + hit.first + ' and ' + hit.path, hit.line)
-      }
-      el('target').oninput = render
-      el('choose').onclick = () => el('files').click()
-      el('files').onchange = (e) => {
-        const files = Array.from(e.target.files)
-        if (!files.length) return
-        const dir = files[0].webkitRelativePath.split('/')[0]
-        const map = new Map(files.map((f) => [f.webkitRelativePath.slice(dir.length + 1), f]))
-        start(map, dir, map.keys().next().value)
-        e.target.value = ''
-      }
-      el('demo').onclick = () =>
-        start(
-          new Map(
-            Object.entries({
-              'AGENTS.md': 'Run npm test before committing.\nKeep the public API stable.',
-              'web/AGENTS.md': 'Use the old UI kit.',
-              'web/AGENTS.override.md':
-                'Use native HTML controls.\nRun npm test before committing.',
-              'web/cart/AGENTS.md': 'Test checkout with an empty cart.',
-              'web/cart/view.ts': '',
-              'server/main.ts': '',
-            }).map(([p, t]) => [p, new Blob([t])]),
-          ),
-          'Sample repository',
-          'web/cart/view.ts',
-        )
-      el('demo').click()
-    </script>
+    <script src="app.js"></script>
   </body>
 </html>

@@ -4,9 +4,11 @@
 
 See which repository instructions sit above a file before editing it.
 
+Compare two files in the same repository using the two path fields. Shared files show a hollow marker. Copy comparison includes the instruction text, so check it before pasting elsewhere.
+
 ## Example
 
-Select the example path `web/cart/view.ts`. The preview starts at the root, takes `web/AGENTS.override.md` in place of its sibling `AGENTS.md`, then adds the cart instructions. Change the target to `server/main.ts` to see the web rules disappear.
+Select the example path `web/cart/view.ts`. The preview starts at the root, takes `web/AGENTS.override.md` in place of its sibling `AGENTS.md`, then adds the cart instructions. Change the target to `server/main.ts` to compare the same server path twice.
 
 Choose your own folder to inspect local instructions. The browser provides a list of paths. ScopeTrail reads only matching instruction files and renders their text without executing it. Paths are case-sensitive. Use forward slashes.
 
@@ -18,4 +20,4 @@ The preview skips files over 256 KiB and lists up to 60 shortcuts. Repetition ch
 
 ## Local use
 
-Keep `index.html` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.
+Keep `index.html`, `app.js` and `core.js` together and open the HTML file in a modern browser. Run `node test.js` with Node 24 to check the core logic. No package install is required.

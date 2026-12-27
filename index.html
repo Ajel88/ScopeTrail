@@ -346,6 +346,128 @@
           margin-bottom: 10px;
         }
       }
+      #tree {
+        position: relative;
+        isolation: isolate;
+      }
+      #tree button.active {
+        background: transparent;
+      }
+      #tree button:hover {
+        background: #cedfc980;
+      }
+      #cursor {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        border-radius: 7px;
+        background: #cedfc9;
+        z-index: -1;
+        transition:
+          transform 0.33s cubic-bezier(0.2, 1.12, 0.35, 1),
+          height 0.18s;
+      }
+      #find {
+        width: 100%;
+        margin: 0 0 5px;
+        padding: 8px 11px;
+        border-radius: 18px;
+        background: #fffef9;
+      }
+      #findPanel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.28s ease;
+      }
+      #findPanel > div {
+        overflow: hidden;
+        padding: 0 6px;
+      }
+      #findPanel.open {
+        grid-template-rows: 1fr;
+      }
+      #findPanel.open > div {
+        padding-block: 7px;
+      }
+      #toggle {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+      }
+      #toggle svg {
+        transition: transform 0.25s ease;
+      }
+      #toggle[aria-expanded='true'] svg {
+        transform: rotate(90deg);
+      }
+      aside {
+        min-width: 0;
+      }
+      .compare > div {
+        min-width: 0;
+      }
+      #result article {
+        animation: appear 0.28s ease-out both;
+      }
+      @keyframes appear {
+        from {
+          transform: translateY(5px);
+          opacity: 0.25;
+        }
+      }
+
+      button {
+        transition:
+          transform 0.32s cubic-bezier(0.16, 1.7, 0.34, 1),
+          background-color 0.2s,
+          color 0.2s,
+          box-shadow 0.2s;
+      }
+      button:active:not(:disabled) {
+        transform: scale(0.953);
+        transition: transform 0.08s;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #3985eb;
+        outline-offset: 3px;
+      }
+      button {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      input[type='number'],
+      time,
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      @media (hover: hover) {
+        button:hover:not(:disabled) {
+          transform: translateY(-1px);
+        }
+        button:active:not(:disabled) {
+          transform: scale(0.96);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+        button:hover:not(:disabled),
+        button:active:not(:disabled) {
+          transform: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -409,6 +531,31 @@
         <aside>
           <span class="caps">Repository</span>
           <h2 id="root"></h2>
+          <button aria-expanded="false" aria-controls="findPanel" id="toggle">
+            <svg
+              width="17"
+              height="17"
+              aria-hidden="true"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="7" cy="7" r="5" />
+              <path d="M11 11L17 17" /></svg
+            >Search paths
+          </button>
+          <div id="findPanel">
+            <div>
+              <input
+                type="search"
+                id="find"
+                placeholder="File or folder"
+                aria-label="Filter repository paths"
+                disabled
+              />
+            </div>
+          </div>
           <div id="tree"></div>
           <small>Pick a file to change path A.</small>
         </aside>

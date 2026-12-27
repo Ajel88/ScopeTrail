@@ -7,9 +7,18 @@ function start(files, root, target) {
   el('root').textContent = root
   el('target').value = target
   el('other').value = files.has('server/main.ts') ? 'server/main.ts' : ''
+
+  el('find').value = ''
+  populate('')
+  render()
+}
+function populate(query) {
+  const files = repo
   const tree = el('tree')
   tree.replaceChildren()
-  const paths = Array.from(files.keys()),
+  const paths = Array.from(files.keys()).filter((p) =>
+      p.toLowerCase().includes(query.toLowerCase()),
+    ),
     isRule = (p) => /(^|\/)AGENTS(\.override)?\.md$/.test(p)
   for (const [label, list] of [
     ['Files', paths.filter((p) => !isRule(p)).slice(0, 30)],
@@ -29,7 +38,45 @@ function start(files, root, target) {
       tree.append(btn)
     }
   }
+
+  if (!paths.length) tree.textContent = 'No matching paths'
+  const cursor = document.createElement('div')
+  cursor.id = 'cursor'
+  tree.append(cursor)
+  locate()
+}
+function locate() {
+  const cursor = el('cursor')
+  if (!cursor) return
+  const selected = el('tree').querySelector('button.active')
+  cursor.hidden = !selected
+  if (selected) {
+    cursor.style.height = selected.offsetHeight + 'px'
+    cursor.style.transform = 'translateY(' + selected.offsetTop + 'px)'
+  }
+}
+window.addEventListener('resize', locate)
+el('toggle').onclick = () => {
+  const open = el('findPanel').classList.toggle('open')
+  el('toggle').setAttribute('aria-expanded', open)
+  el('find').disabled = !open
+  if (open) el('find').focus()
+  else {
+    el('find').value = ''
+    populate('')
+    render()
+    el('toggle').focus()
+  }
+}
+el('find').oninput = () => {
+  populate(el('find').value)
   render()
+}
+el('find').onkeydown = (e) => {
+  if (e.key === 'Escape') {
+    e.preventDefault()
+    el('toggle').click()
+  }
 }
 async function render() {
   const token = ++revision
@@ -44,6 +91,7 @@ async function render() {
   }
   for (const btn of el('tree').querySelectorAll('button'))
     btn.classList.toggle('active', btn.textContent === paths[0])
+  locate()
   el('copy').disabled = true
   const result = el('result')
   result.replaceChildren()
